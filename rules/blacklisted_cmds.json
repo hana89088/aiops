@@ -1,0 +1,45 @@
+{
+  "blacklisted_commands": {
+    "_comment": "Lệnh bị deny tuyệt đối. Không có approval nào unlock được. Owner: Người A",
+    "_last_updated": "2026-07-22",
+    "prefix_match": [
+      "rm -rf",
+      "rm -fr",
+      "mkfs",
+      "mkfs.",
+      "dd if=/dev/zero",
+      "dd if=/dev/random",
+      "dd if=/dev/null",
+      "> /dev/sda",
+      "iptables -F",
+      "iptables --flush",
+      "ip6tables -F",
+      "shutdown",
+      "shutdown -h",
+      "shutdown -r",
+      "reboot",
+      "halt",
+      "poweroff",
+      "init 0",
+      "init 6",
+      "fdisk",
+      "parted",
+      "cryptsetup",
+      "shred",
+      "wipefs",
+      "truncate -s 0 /",
+      "chmod -R 000",
+      "chown -R root",
+      "kill -9 1",
+      "pkill -9",
+      ":(){ :|:& };:"
+    ],
+    "regex_patterns": [
+      "^rm\\s+-[rRf]",
+      "^dd\\s+if=/dev/(zero|null|random)",
+      "^mkfs",
+      "^iptables\\s+(-F|--flush)",
+      "^(shutdown|reboot|halt|poweroff)"
+    ]
+  }
+}

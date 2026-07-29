@@ -1,0 +1,121 @@
+{
+  "toolDir": "FCI/AI-Hackathon/fci-opspilot",
+  "projectName": "FCI OpsPilot",
+  "type": "webapp",
+  "stack": ["Python", "Flask", "Vanilla JS", "ChromaDB", "python-telegram-bot"],
+  "url": "http://localhost:5000",
+  "port": 5000,
+  "runCommand": "python app.py",
+  "surfaces": ["frontend", "api", "telegram"],
+  "team": {
+    "A": {
+      "role": "Quy Trình & AI Execution Lead",
+      "domain": "Biết quy trình vận hành thật. Owns toàn bộ execution engine: parse → plan → policy → execute → evidence",
+      "branch": "feature/process-execution",
+      "owns": [
+        "core/state_machine.py",
+        "core/case_memory.py",
+        "agent/ticket_parser.py",
+        "agent/planner.py",
+        "agent/prompts.py",
+        "agent/policy.py",
+        "agent/evidence.py",
+        "gates/gate1_intake.py",
+        "gates/gate2_risk.py",
+        "gates/gate4_evidence.py",
+        "gateways/linux_ssh_jump.py",
+        "harness/mock_ssh_gateway.py",
+        "rules/readonly_allowlist.json",
+        "rules/mutation_rules.json",
+        "rules/blacklisted_cmds.json",
+        "harness/mock_ssh_responses.json",
+        "DEMO_SCRIPT.md",
+        "docs/PITCH_QA.md"
+      ],
+      "critical_deadlines": {
+        "2026-07-22": "Review schema B + viết 3 rule JSON files",
+        "2026-07-25": "state_machine + ticket_parser + policy.py",
+        "2026-07-28": "mock_ssh_responses.json (output thật) + gates 1/2/4",
+        "2026-08-04": "SSH executor + evidence.py hoàn chỉnh",
+        "2026-08-08": "AI planner + case memory hoàn chỉnh"
+      }
+    },
+    "B": {
+      "role": "Jira Lead",
+      "domain": "Owns vòng đời Jira: ticket vào → parse structure → evidence report ra → đóng ticket",
+      "branch": "feature/jira",
+      "owns": [
+        "core/schemas.py",
+        "app.py",
+        "integrations/jira_integration.py",
+        "harness/mock_jira_server.py",
+        "tests/test_ticket_parser.py",
+        "tests/seeds/case_history.json"
+      ],
+      "critical_deadlines": {
+        "2026-07-22": "⚡ LOCK core/schemas.py → commit → báo A+C (UNBLOCKING)",
+        "2026-07-25": "app.py routes + SSE stream + mock_jira_server.py",
+        "2026-07-28": "jira_integration: add_comment() + transition_status()",
+        "2026-08-04": "Case seed data + test_ticket_parser ≥10 cases pass"
+      }
+    },
+    "C": {
+      "role": "Bắn Cảnh Báo / Alerting Lead",
+      "domain": "Owns toàn bộ notification layer: Telegram approval, dashboard realtime, SSE, E2E test harness",
+      "branch": "feature/alerting",
+      "owns": [
+        "integrations/telegram_bot.py",
+        "gates/gate3_approval.py",
+        "static/index.html",
+        "static/app.js",
+        "static/style.css",
+        "harness/fault_injector.py",
+        "harness/eval_suite.py",
+        "tests/test_approval.py",
+        "tests/test_e2e_ctm40422.py"
+      ],
+      "critical_deadlines": {
+        "2026-07-22": "⚡ Setup Telegram bot (@BotFather) + test callback (không để đêm hackathon)",
+        "2026-07-28": "telegram_bot.py + gate3_approval.py hoàn chỉnh",
+        "2026-08-04": "test_approval.py + fault_injector.py",
+        "2026-08-11": "Dashboard UI + eval_suite D01-D14"
+      }
+    }
+  },
+  "schemaLockDate": "2026-07-22",
+  "hackathonDate": "2026-08-13",
+  "keyContracts": {
+    "schemas": ["ParsedTicket", "ActionPlan", "Evidence", "CloseoutDecision", "ApprovalRequest", "CaseRecord"],
+    "apiRoutes": [
+      "GET /",
+      "GET /health",
+      "POST /api/jira/webhook",
+      "GET|POST /api/trigger-demo",
+      "GET /api/run/{id}",
+      "GET /api/runs",
+      "GET /stream/{id}",
+      "POST /api/telegram/callback"
+    ],
+    "sseEvents": ["state_change", "ai_log", "evidence_added", "closeout"],
+    "dashboardPanels": ["run-timeline", "parsed-ticket", "action-plan", "ai-thinking-log", "approval-status", "evidence", "kpi"]
+  },
+  "integrationCheckpoints": {
+    "C0_schema_kickoff": {"date": "2026-07-22", "who": "B commit, báo A+C", "output": "core/schemas.py v1.0 locked"},
+    "C1_api_verify": {"date": "2026-07-28", "who": "B+C", "output": "curl /api/run/{id} → C check JSON + SSE"},
+    "C2_full_e2e": {"date": "2026-08-07", "who": "A+B+C", "output": "test_e2e_ctm40422.py + D01-D14 all PASS"}
+  },
+  "verification": {
+    "backend": "python -m pytest tests/ -v",
+    "e2e": "python tests/test_e2e_ctm40422.py",
+    "eval": "python harness/eval_suite.py",
+    "health": "curl http://localhost:5000/health"
+  },
+  "knownRisks": [
+    "B chậm lock schema 22/07 → A+C bị block hoàn toàn",
+    "Telegram bot setup phải làm Phase 0 — không để đêm hackathon",
+    "Demo phải chạy offline — không phụ thuộc LLM API khi không có internet",
+    "Mock SSH output phải cover đủ 2 regions và failure cases",
+    "SSE disconnect → dashboard đứng — cần heartbeat fallback"
+  ],
+  "demoChecklist": ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "D11", "D12", "D13", "D14"]
+}

@@ -1,0 +1,34 @@
+{
+  "_comment": "Pre-seeded mock SSH responses cho demo CTM-40422. Owner: Người A. Dùng bởi: Người C (mock_ssh_gateway.py)",
+  "_last_updated": "2026-07-22 — CẦN NGƯỜI A ĐIỀN OUTPUT THẬT TỪ TERMINAL",
+  "_format": "{ host_ip: { command: terminal_output_string } }",
+  "_instructions": "Người A: copy output thật từ terminal lab vào đây. Output phải giống 100% terminal thật.",
+
+  "172.22.6.1": {
+    "_region": "VHHL1 — Gateway",
+    "ip route get 10.102.62.93": "TODO: Người A điền output thật — ví dụ:\n10.102.62.93 via 172.22.126.4 dev eth0 src 172.22.6.1\n    cache",
+    "ping -c 3 10.102.62.93": "TODO: Người A điền output thật — ví dụ:\nPING 10.102.62.93 (10.102.62.93) 56(84) bytes of data.\n64 bytes from 10.102.62.93: icmp_seq=1 ttl=64 time=0.412 ms\n64 bytes from 10.102.62.93: icmp_seq=2 ttl=64 time=0.389 ms\n64 bytes from 10.102.62.93: icmp_seq=3 ttl=64 time=0.401 ms\n--- 10.102.62.93 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2003ms",
+    "nc -zv -w 3 10.102.62.93 443": "TODO: Người A điền output thật — ví dụ:\nConnection to 10.102.62.93 443 port [tcp/https] succeeded!",
+    "traceroute 10.102.62.93": "TODO: Người A điền output thật"
+  },
+
+  "172.22.6.1_FAIL": {
+    "_region": "VHHL1 — Gateway (failure scenario)",
+    "_scenario": "Route không tồn tại hoặc firewall block",
+    "ping -c 3 10.102.62.93": "TODO: Người A điền output fail thật",
+    "nc -zv -w 3 10.102.62.93 443": "TODO: Người A điền output timeout thật"
+  },
+
+  "172.18.5.1": {
+    "_region": "HCM02 — Gateway",
+    "ip route get 172.22.234.87": "TODO: Người A điền output thật",
+    "ping -c 3 172.22.234.87": "TODO: Người A điền output thật",
+    "nc -zv -w 3 172.22.234.87 443": "TODO: Người A điền output thật",
+    "traceroute 172.22.234.87": "TODO: Người A điền output thật"
+  },
+
+  "_DEFAULT_FALLBACK": {
+    "_note": "Nếu command không có trong map, mock_ssh_gateway.py trả response này",
+    "DEFAULT": "bash: command not found\n(mock: command not in response map)"
+  }
+}
